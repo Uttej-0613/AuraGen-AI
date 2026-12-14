@@ -146,8 +146,6 @@ The **original team branch's** `FINAL_RELEASE_REPORT.md` and `docs/TEST_REPORT.m
 
 See [System Architecture](docs/ARCHITECTURE.md), [Requirements Matrix](docs/REQUIREMENTS_MATRIX.md), [Test Report](docs/TEST_REPORT.md), and [Final Review Guide](docs/FINAL_REVIEW.md).
 
-## Provenance, contributors, and licensing
 
-AuraGen began as a **collaborative internship team project**, not an exclusively authored personal project. This repository is an independently versioned **file snapshot** of the `Uttej` branch of [Uttam123-git/Aura-Gen](https://github.com/Uttam123-git/Aura-Gen), based on source commit [`a57522d`](https://github.com/Uttam123-git/Aura-Gen/commit/a57522d0cd04ca58d7796c796a1838c3165943cf). The original repository and its Git history remain unchanged. Bhasuru Uttej contributed design-system, prompt-engineering, integration, and later full-system work; other team contributions should be credited through the source repository's history and project records.
 
 **Licensing:** The source branch did not contain a top-level `LICENSE` file at the time of this snapshot. A package-specific license field does **not** establish a license for the entire repository. Copyright and redistribution rights remain with their respective owners; obtain any required collaborator permissions before reuse or redistribution.
