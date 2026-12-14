@@ -1,0 +1,36 @@
+﻿# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build and test output
+.next/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Backup files
+*.zip
+*.bak
+*.tmp
+*.pem
+*.key
+.venv/
+__pycache__/
