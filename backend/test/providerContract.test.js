@@ -61,6 +61,7 @@ test("provider adapter sends correct API request", async () => {
         apiKey: "test-key-not-real",
         model: "test-model",
         mock: false,
+        provider: "http",
       });
 
       const result = await generate(messages);
@@ -104,6 +105,7 @@ test("provider adapter rejects HTTP 429", async () => {
       const generate = createLLMAdapter({
         apiKey: "test-key-not-real",
         mock: false,
+        provider: "http",
       });
 
       await assert.rejects(
@@ -124,6 +126,7 @@ test("provider adapter rejects HTTP 503", async () => {
       const generate = createLLMAdapter({
         apiKey: "test-key-not-real",
         mock: false,
+        provider: "http",
       });
 
       await assert.rejects(
@@ -146,6 +149,7 @@ test("provider adapter rejects missing message content", async () => {
       const generate = createLLMAdapter({
         apiKey: "test-key-not-real",
         mock: false,
+        provider: "http",
       });
 
       await assert.rejects(
@@ -166,6 +170,7 @@ test("provider adapter rejects malformed provider JSON", async () => {
       const generate = createLLMAdapter({
         apiKey: "test-key-not-real",
         mock: false,
+        provider: "http",
       });
 
       await assert.rejects(
@@ -180,6 +185,7 @@ test("provider adapter requires credentials in real mode", async () => {
   const generate = createLLMAdapter({
     apiKey: "",
     mock: false,
+        provider: "http",
   });
 
   await assert.rejects(
