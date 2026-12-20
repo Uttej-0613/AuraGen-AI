@@ -1,0 +1,50 @@
+name: Local runtime preview smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/runtime-smoke.yml'
+      - 'backend/**'
+      - 'adaptive-client/**'
+      - 'review-frontend/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+        working-directory: backend
+      - run: npm ci --no-audit --no-fund
+        working-directory: adaptive-client
+      - run: npm ci --no-audit --no-fund
+        working-directory: review-frontend
+      - name: Start mock backend and two frontends; test real HTTP responses
+        env:
+          AURAGEN_MOCK: '1'
+          NEXT_TELEMETRY_DISABLED: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node backend/src/server/startIntegrated.js >/tmp/auragen-backend.log 2>&1 &
+          backend_pid=$!
+          npm --prefix adaptive-client run dev -- -p 3000 >/tmp/auragen-adaptive.log 2>&1 &
+          adaptive_pid=$!
+          npm --prefix review-frontend run dev -- --host 127.0.0.1 --port 5173 >/tmp/auragen-review.log 2>&1 &
+          review_pid=$!
+          trap 'kill "$backend_pid" "$adaptive_pid" "$review_pid" 2>/dev/null || true; cat /tmp/auragen-backend.log /tmp/auragen-adaptive.log /tmp/auragen-review.log' EXIT
+          for url in http://127.0.0.1:8000/api/health http://127.0.0.1:3000/ http://127.0.0.1:5173/; do
+            ready=0
+            for i in $(seq 1 90); do
+              if curl -fsS --max-time 4 "$url" -o /tmp/auragen-check.html; then ready=1; break; fi
+              sleep 2
+            done
+            if [ "$ready" -ne 1 ]; then echo "Failed endpoint: $url"; exit 1; fi
+            echo "Ready: $url"
+          done
