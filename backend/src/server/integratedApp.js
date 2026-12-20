@@ -42,6 +42,7 @@ export function createIntegratedApp({
   const gateway = createTelemetryGateway({
     server,
     cooldownMs,
+    ...(process.env.RENDER_EXTERNAL_URL ? { allowedOrigins: [process.env.RENDER_EXTERNAL_URL], maxConnections: 15 } : {}),
 
     async generate(request) {
       return generateSecureAdaptiveUI(
