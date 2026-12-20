@@ -33,7 +33,9 @@ export function useTelemetry({
   onResult = null,
   onDisconnect = null,
   url = process.env.NEXT_PUBLIC_TELEMETRY_URL ||
-    "ws://127.0.0.1:8000/ws/telemetry"
+    (typeof window !== "undefined" && !["localhost", "127.0.0.1"].includes(window.location.hostname)
+      ? `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/ws/telemetry`
+      : "ws://127.0.0.1:8000/ws/telemetry")
 } = {}) {
   const collectorRef = useRef(null);
   const contextRef = useRef(null);
